@@ -1,13 +1,22 @@
-Welcome to the Auditory-OddBall wiki!
+Welcome to the Auditory-OddBall-DeepNet wiki!
+This repo is designed to import EEG and/or fNIRS data with various formats to MNE package and combine them into one database.
+Then according to the criteria set in the beginning of preloader.py preprocess the data and finally store it as a .fif file.
+Then main-process.py would use the data and feed it to a genetic algorithm to find the best hyperparameter to get the best accuracy and lowest loss for the deep net trained in netfunctions.py
 The function.py file has all the functions needed to import EEG/fNIRS files to a single merged MNE raw file or separate ones if needed.
-Follow the example on the VerX.x.py file to learn more.
+midfunctions.py is a middle function that facilitates the job.
+
 All the functions have help and comments so that they are super clear.
 
-VerX.x.py file will load all the auditory Oddball data for one subject, then after preprocessing, merging, setting the montage, and epoching, it feeds the data to LGGNet and aims to train LGGNet on this data.
+You can start by opening the preloader.py and editing the parameters according to the help and comments.
+
+More info can be found here:
+
+# Functions.py
+The functions.py file contains essential functions for processing and analyzing EEG and fNIRS data within a research framework. Key functionalities include loading data files from specified directories, designing and applying various filters like notch and bandpass to the data, preprocessing steps like ICA for EEG data, importing data into MNE (a Python package for EEG and MEG analysis), editing metadata of MNE Raw objects, and merging EEG with fNIRS data for combined analysis. It provides a comprehensive toolkit for researchers working with neurophysiological data, enabling advanced signal processing and analysis techniques.
 
 
 # EEG_fNIRS_Info
-Class to store information about the EEG and fNIRS data. This would make it easy to work with the data and pass the information to the MNE and PyTorch functions.
+Class to store information about the EEG and fNIRS data. This would make it easy to work with the data and pass the information to the MNE and PyTorch functions. The EEG_fNIRS_Info.py file defines a class for organizing and managing information related to EEG and fNIRS data. This class aims to simplify data handling and facilitate integration with MNE and PyTorch functions. It includes attributes for specifying directories, channel names and numbers, sampling frequencies, filter settings for both EEG and fNIRS data, as well as metadata like subject ID, experimenter, and experiment description. This structured approach enhances data management for neurophysiological research, promoting efficient and error-minimized workflows.
 
     Attributes:
     eeg_dir (str): Directory of the EEG data. The default is None. A path to the EEG data should be provided otherwise an error will be raised in the processing pipeline.
@@ -35,3 +44,23 @@ Class to store information about the EEG and fNIRS data. This would make it easy
     subject_id (int): ID of the subject. The default is 00. Please provide the correct subject ID. (Folder name of the subject data. E.g. 01, 02, 03, etc.)
     exprimenter (str): Name of the experimenter. The default is 'NeuralPC Lab URI'. Please provide the correct name of the experimenter.
     experiment_description (str): Description of the experiment. The default is 'Auditory Oddball Task'. Please provide the correct description of the experiment.
+
+
+# Netfunctions.py
+
+The netfunctions.py file is dedicated to training and evaluating the LGGNet model, a neural network architecture designed for processing neurophysiological data. It includes functions for converting datasets into DataLoader objects for training, validation, and testing, initializing the LGGNet model with specified parameters and data, and running the model with options for plotting results and testing. This file is crucial for researchers aiming to apply deep learning techniques to EEG and fNIRS data analysis, providing a framework for model training, evaluation, and optimization.
+
+
+# main-process.py
+
+The main-process.py script integrates various components for processing and analyzing EEG data. It demonstrates the workflow from loading and preprocessing EEG data, through epoching based on specific events, to training a neural network model (LGGNet) with parameters optimized using a genetic algorithm. This script exemplifies a comprehensive approach to neurophysiological data analysis, incorporating advanced techniques such as deep learning and genetic algorithms for parameter optimization.
+
+
+# midfunctions.py
+
+The midfunctions.py file offers mid-level functionalities for EEG and fNIRS data analysis, bridging the gap between raw data handling and advanced processing. It includes functions for importing data into the MNE environment, applying preprocessing steps, epoching based on specific events, and preparing datasets for neural network training. This file serves as a crucial link in the processing chain, enabling efficient data transformation and preparation for deep learning applications.
+
+
+# preloader.py
+
+The preloader.py script is designed for preprocessing EEG and fNIRS data, then saving it in a .fif format for further processing. It outlines steps to specify data directories, EEG and fNIRS channel names, source and detector locations, and subject information. Additionally, it includes options for using Independent Component Analysis (ICA) for EEG data preprocessing. This script is essential for preparing data for in-depth analysis, making it a foundational step in the workflow outlined in the main-process.py script.
