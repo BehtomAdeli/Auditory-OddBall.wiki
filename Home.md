@@ -48,12 +48,12 @@ Class to store information about the EEG and fNIRS data. This would make it easy
 
 # Netfunctions.py
 
-The netfunctions.py file is dedicated to training and evaluating the LGGNet model, a neural network architecture designed for processing neurophysiological data. It includes functions for converting datasets into DataLoader objects for training, validation, and testing, initializing the LGGNet model with specified parameters and data, and running the model with options for plotting results and testing. This file is crucial for researchers aiming to apply deep learning techniques to EEG and fNIRS data analysis, providing a framework for model training, evaluation, and optimization.
+The netfunctions.py file is dedicated to training and evaluating the LGGNet model, a neural network architecture designed for processing neurophysiological data. It includes functions for converting datasets into DataLoader objects for training, validation, and testing, initializing the deepnet model with specified parameters and data, and running the model with options for plotting results and testing. This file is crucial for researchers aiming to apply deep learning techniques to EEG and fNIRS data analysis, providing a framework for model training, evaluation, and optimization.
 
 
 # main-process.py
 
-The main-process.py script integrates various components for processing and analyzing EEG data. It demonstrates the workflow from loading and preprocessing EEG data, through epoching based on specific events, to training a neural network model (LGGNet) with parameters optimized using a genetic algorithm. This script exemplifies a comprehensive approach to neurophysiological data analysis, incorporating advanced techniques such as deep learning and genetic algorithms for parameter optimization.
+The main-process.py script integrates various components for processing and analyzing EEG data. It demonstrates the workflow from loading and preprocessing EEG data, through epoching based on specific events, to training a neural network model with parameters optimized using a genetic algorithm. This script exemplifies a comprehensive approach to neurophysiological data analysis, incorporating advanced techniques such as deep learning and genetic algorithms for parameter optimization.
 
 
 # midfunctions.py
